@@ -1,0 +1,64 @@
+{
+  "name": "samsung-find",
+  "version": "1.0.0",
+  "description": "Aplicación de escritorio para Samsung Find no oficial",
+  "author": "StormGamesStudios <meliodas.aitor@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/acierto-incomodo/samsung-find.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.stormgamesstudios.samsung.find",
+    "productName": "Samsung Find",
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "SamsungFind-Setup-${arch}.${ext}",
+    "asar": true,
+    "files": [
+      "**/*",
+      "!AppAssets_2026-04-08",
+      "!AppAssets_2026-04-08.zip",
+      "!README.md",
+      "!.gitignore",
+      "!dist",
+      "!*.log"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "include": "installer.nsh",
+      "differentialPackage": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "icon.png",
+      "category": "Utility"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "acierto-incomodo",
+      "repo": "samsung-find"
+    }
+  }
+}
